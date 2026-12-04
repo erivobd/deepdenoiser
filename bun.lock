@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "deepdenoiser",
+      "name": "erivo-ai-voice-cleaner",
       "dependencies": {
         "@aptabase/react-native": "^0.4.0",
         "@breezystack/lamejs": "^1.2.7",
