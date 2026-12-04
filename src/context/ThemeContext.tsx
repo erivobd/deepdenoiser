@@ -170,8 +170,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [isDark, palette, dynamicForMode, useSystemTheme, themePalette, themeMode, setValue],
   );
 
-  if (!settings) return null;
-
+  // Render immediately with the built-in fallback palette. Loading persisted settings
+  // must never block the app shell or keep the native splash screen visible.
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
