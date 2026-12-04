@@ -3,16 +3,11 @@ const DISTRIBUTION_CHANNEL =
   process.env.APP_DISTRIBUTION === "playstore" ? "playstore" : "github";
 
 module.exports = ({ config }) => {
-  // The development client is only useful for dev builds. Leaving it in
-  // release builds links dev-menu/Hermes tooling native code into every
-  // production APK/AAB for no benefit.
   const plugins = (config.plugins ?? []).filter(
     (plugin) =>
       IS_DEV || !(typeof plugin === "string" && plugin === "expo-dev-client"),
   );
 
-  // Play only needs 64-bit ARM. Keep x86_64 in dev builds so the repo's
-  // emulator-based workflow keeps working, but don't ship it in releases.
   const buildPropertiesIndex = plugins.findIndex(
     (plugin) => Array.isArray(plugin) && plugin[0] === "expo-build-properties",
   );
@@ -32,15 +27,16 @@ module.exports = ({ config }) => {
 
   return {
     ...config,
+    name: IS_DEV ? "ERIVO AI Voice Cleaner (Dev)" : "ERIVO AI Voice Cleaner",
+    slug: "erivo-ai-voice-cleaner",
+    version: "1.0.0",
+    scheme: "erivo-voice-cleaner",
     plugins,
-    name: IS_DEV ? "DeepDenoiser (Dev)" : "DeepDenoiser",
-    slug: "deepdenoiser",
-    version: "1.5.1",
     android: {
       ...config.android,
       package: IS_DEV
-        ? "com.sayampy.deepdenoiser.dev"
-        : "com.sayampy.deepdenoiser",
+        ? "com.erivo.aivoicecleaner.dev"
+        : "com.erivo.aivoicecleaner",
     },
     extra: {
       ...config.extra,
