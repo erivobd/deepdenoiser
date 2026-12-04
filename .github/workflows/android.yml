@@ -2,6 +2,9 @@ name: ERIVO AI Voice Cleaner Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - master
 
 permissions:
   contents: read
