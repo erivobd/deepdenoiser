@@ -22,8 +22,9 @@ import {
 } from "react-native-safe-area-context";
 
 
-// Keep the splash screen visible while we fetch resources
-SplashScreen.preventAutoHideAsync();
+// Keep the native splash only until the first React frame is mounted.
+// Do not tie startup to font loading or local permission queries.
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const useMicrophonePermissions = createPermissionHook({
   getMethod: Audio.getRecordingPermissionsAsync,
@@ -43,23 +44,14 @@ function RootLayoutContent() {
   const [mediaPermissionResponse, requestMediaPermission] = usePermissions();
   const [micPermissionResponse, requestMicPermission] = useMicrophonePermissions();
 
-  const [fontsLoaded, fontError] = useFonts({
-    ...Feather.font,
-  });
-
-  const appIsReady = fontsLoaded || fontError;
+  // Load the icon font in the background; it must not block first launch.
+  useFonts({ ...Feather.font });
   const styles = useStyles(makeStyles);
 
-  // Splash — hide when fonts are ready
+  // Show the app shell as soon as React mounts. Fonts and permissions can finish later.
   useEffect(() => {
-    if (appIsReady) {
-      SplashScreen.hideAsync();
-    }
-  }, [appIsReady]);
-
-  if (!appIsReady && !fontError) {
-    return null;
-  }
+    void SplashScreen.hideAsync().catch(() => {});
+  }, []);
 
   // Handle Permissions
   if (!mediaPermissionResponse || !micPermissionResponse) {
