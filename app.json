@@ -1,13 +1,9 @@
 {
   "expo": {
     "icon": "./assets/images/icon.png",
-    "scheme": "deepdenoiser",
+    "scheme": "erivo-voice-cleaner",
     "userInterfaceStyle": "automatic",
     "platforms": ["android"],
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.sayampy.deepdenoiser"
-    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#000000",
@@ -73,7 +69,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Allow DeepDenoiser to access your microphone for voice recording and denoising.",
+          "microphonePermission": "Allow ERIVO AI Voice Cleaner to access your microphone for voice recording and noise reduction.",
           "enableBackgroundRecording": true
         }
       ],
@@ -110,11 +106,7 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "41ed1c57-7435-4d0a-985f-24ac62b32272"
-      }
-    },
-    "owner": "deepdenoiser"
+      "router": {}
+    }
   }
 }
