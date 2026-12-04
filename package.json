@@ -1,5 +1,5 @@
 {
-  "name": "deepdenoiser",
+  "name": "erivo-ai-voice-cleaner",
   "main": "expo-router/entry",
   "version": "1.5.1",
   "onnxruntimeExtensionsEnabled": "false",
