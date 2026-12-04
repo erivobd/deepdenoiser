@@ -1,108 +1,50 @@
 <p align="center">
-  <img src="./assets/images/icon.png" alt="DeepDenoiser logo" width="120" />
+  <img src="./assets/images/icon.png" alt="ERIVO AI Voice Cleaner logo" width="120" />
 </p>
-<h1 align="center">DeepDenoiser</h1>
+
+<h1 align="center">ERIVO AI Voice Cleaner</h1>
+
 <p align="center">
-  <a href="https://github.com/sayampy/deepdenoiser/releases">
-    <img src="https://img.shields.io/github/v/release/sayampy/deepdenoiser?label=version" alt="Version">
+  <strong>Offline AI noise reduction for Android</strong><br />
+  Clean voice recordings on your device. Your audio stays yours.
+</p>
+
+<p align="center">
+  <a href="https://github.com/erivobd/deepdenoiser/actions/workflows/android.yml">
+    <img src="https://img.shields.io/badge/Build-GitHub%20Actions-blue" alt="GitHub Actions build" />
   </a>
-  <img alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/sayampy/deepdenoiser/total">
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/sayampy/deepdenoiser" alt="License">
+    <img src="https://img.shields.io/badge/License-GPL--3.0-green" alt="GPL-3.0 license" />
   </a>
-  <a href="https://www.android.com/">
-    <img src="https://img.shields.io/badge/Platform-Android-green" alt="Platform">
-  </a>
-</p>
-<p align="center">
-  Offline AI audio denoiser for audio and video. Private, on-device, and fast.
+  <img src="https://img.shields.io/badge/Platform-Android-brightgreen" alt="Android" />
 </p>
 
-<h2 align="center">Download From:</h2>
-<p align="middle">
-  <a href="https://play.google.com/store/apps/details?id=com.sayampy.deepdenoiser">
-    <img src="./fastlane/metadata/android/en-US/images/en.svg" alt="Get it on Google Play" height="30" />
-  </a>
-  <a href="https://github.com/sayampy/deepdenoiser/releases">
-    <img src="https://img.shields.io/badge/Github-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-</p>
-<h2 align="center">Support This Project</h2>
-<p align="middle">
-  <a href="https://github.com/sponsors/sayampy"><img src="https://img.shields.io/badge/Github%20Sponsors-ff69b4?style=for-the-badge&logo=github" alt="GitHub Sponsors" /></a>
-</p>
+ERIVO AI Voice Cleaner is an Android app based on the open-source DeepDenoiser project. It is designed to reduce unwanted background noise from voice recordings with on-device AI processing.
 
-**DeepDenoiser** removes background noise from audio and video files on your Android device. It runs entirely on-device with a bundled **DeepFilterNet3** speech model, High-quality **DPDFNet** models and an optional tiny **GTCRN** model for fast, general-purpose noise removal (including live recording) — your files never leave your phone.
+## Features inherited from the upstream project
 
----
+- AI noise reduction using bundled DeepFilterNet3 and optional GTCRN models.
+- High-quality DPDFNet model options.
+- Audio and video file processing.
+- Live audio recording with noise reduction.
+- On-device processing designed to keep recordings on your phone.
 
-<p align="center" float="left">
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="33%" />
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="33%" />
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="33%" />
-  <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="33%" />
-</p>
+Model availability and processing speed depend on the selected model and device hardware.
 
----
+## Build an APK
 
-## ✨ Features
+1. Open the **Actions** tab in this repository.
+2. Select **ERIVO AI Voice Cleaner Android APK**.
+3. Tap **Run workflow**.
+4. Wait for the workflow to finish successfully.
+5. Open the completed run and download the `erivo-ai-voice-cleaner-debug` artifact.
 
-- **🔇 Noise suppression**: Removes background hiss, hums, and environmental noise using deep learning.
-- **🎥 Audio & video**: Process both voice recordings and video clips.
-- **🎤 Live recording**: Capture audio with built-in noise removal.
-- **🔒 Privacy-first**: All processing happens on your device. Nothing is uploaded.
-- **🚀 Native performance**: Custom Kotlin modules for efficient media transcoding and I/O.
-- **⚡ Fast model**: GTCRN is ~0.5 MB and runs ~14x faster than real time on CPU.
+The workflow builds an installable debug APK. A separately signed release APK can be configured when a release-signing key is ready.
 
-## 🛠️ Tech Stack
+## Upstream project and license
 
-- **Framework**: React Native (Expo SDK 58)
-- **AI Models**: DeepFilterNet3 (bundled) + GTCRN (downloadable), via `onnxruntime-react-native`
-- **Native Logic**: Custom Kotlin modules for Android `MediaCodec` handling
-- **State Management**: React Hooks & Expo Router
+This project is a modified fork of [DeepDenoiser](https://github.com/sayampy/deepdenoiser) by its original author and contributors.
 
-## 🚀 Get Started
+The upstream project is licensed under **GNU GPL-3.0**. This fork retains that license. Modifications must be identified as such, and corresponding source code must remain available under the GPL-3.0 terms. See [LICENSE](LICENSE) for the full license text.
 
-### Prerequisites
-
-- Bun (Recommended)
-- Android Development Environment (Android Studio)
-
-### Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/sayampy/deepdenoiser.git
-   cd deepdenoiser
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   bun install
-   ```
-
-3. **Run on Android**
-   _(Note: This project uses custom native code, so you must use a Development Build, not Expo Go)_
-   ```bash
-   bunx expo run:android
-   ```
-
-## 🤝 Contributing
-
-PRs and issues are welcome. This is a small project and I'd love help improving it.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started.
-
-## 📄 License
-
-GPL-3.0 — see [LICENSE](LICENSE).
-
-## ❤️ Kind Donations ❤️
-
-- [Fallon Lawler](https://ko-fi.com/fallonlawler)
-- Yuvananda Praveen
-- [onemynul](https://github.com/onemynul)
-
-Thanks a whole lot for your supports😇
+This project is not affiliated with or endorsed by the original DeepDenoiser author.
